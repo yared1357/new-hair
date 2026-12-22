@@ -260,8 +260,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
         <div class="text-center mb-16 animate-on-scroll" data-animate>
             <h2 class="text-4xl md:text-5xl font-bold mb-4">Meet Our <span class="gradient-text">Artists</span></h2>
             <div class="section-divider"></div>
-            <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Master barbers dedicated to grooming perfection and style excellence.</p>
-        </div>
+             </div>
         
         <!-- Stylists Grid: 2 columns on mobile -->
         <div id="stylists-list" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-10">

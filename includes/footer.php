@@ -59,8 +59,8 @@
             </div>
             
             <!-- Copyright -->
-            <div class="border-t border-gray-800 mt-8 pt-8 text-left">
-                <p class="text-gray-400 text-sm">
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm leading-relaxed">
                     Copyright &copy; <?php echo date('Y'); ?> <?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?>. All rights reserved. | Designed by Y-Global System Solution
                 </p>
             </div>

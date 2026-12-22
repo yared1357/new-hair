@@ -59,5 +59,21 @@
         "description": "",
         "image": "assets/images/services/service-9e127aaf175b461c.jpg",
         "created_at": "2026-12-22 09:14:47"
+    },
+    {
+        "id": 16,
+        "name": "Shuruba",
+        "price": null,
+        "description": "",
+        "image": "assets/images/services/service-b05db5c2127e890f.jpg",
+        "created_at": "2026-12-22 09:42:52"
+    },
+    {
+        "id": 17,
+        "name": "Kutirtir",
+        "price": null,
+        "description": "",
+        "image": "assets/images/services/service-e2ea489fcc7b7738.jpg",
+        "created_at": "2026-12-22 09:43:16"
     }
 ]
