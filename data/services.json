@@ -1,0 +1,63 @@
+[
+    {
+        "id": 8,
+        "name": "Premium Package",
+        "price": "65",
+        "description": "",
+        "image": "assets/images/services/service-90f26cfc235aba11.jpg"
+    },
+    {
+        "id": 9,
+        "name": "Luxury Package",
+        "price": "95",
+        "description": "",
+        "image": "assets/images/services/service-8c9815dc75dcd64a.jpg"
+    },
+    {
+        "id": 10,
+        "name": "Hair",
+        "price": "9090",
+        "description": "",
+        "image": "assets/images/services/service-02fa330ec5b5bd5e.jpg"
+    },
+    {
+        "id": 11,
+        "name": "Steam",
+        "price": "2002",
+        "description": "",
+        "created_at": "2026-12-21 13:58:20",
+        "image": "assets/images/services/service-9dca3fb66e67a01f.jpg"
+    },
+    {
+        "id": 12,
+        "name": "Kirts",
+        "price": "100",
+        "description": "",
+        "image": "assets/images/services/service-bfef1071ead43944.jpg",
+        "created_at": "2026-12-22 07:12:25"
+    },
+    {
+        "id": 13,
+        "name": "Tifir",
+        "price": "240",
+        "description": "",
+        "image": "assets/images/services/service-77770fec7f594593.jpg",
+        "created_at": "2026-12-22 09:13:30"
+    },
+    {
+        "id": 14,
+        "name": "EzeLash",
+        "price": "200",
+        "description": "",
+        "image": "assets/images/services/service-360d9707f3040bee.jpg",
+        "created_at": "2026-12-22 09:13:51"
+    },
+    {
+        "id": 15,
+        "name": "Hair Style",
+        "price": "600",
+        "description": "",
+        "image": "assets/images/services/service-9e127aaf175b461c.jpg",
+        "created_at": "2026-12-22 09:14:47"
+    }
+]

@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "password_hash": "$2y$10$5VPIfJty752O8NAeF7fZ8.J1\/a9XLLsUdxR3.ZQd9X2YxFdptLfhi",
+        "full_name": "Administrator",
+        "created_at": "2026-01-11 10:00:00"
+    }
+]

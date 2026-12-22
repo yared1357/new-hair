@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "title": "Biology",
+        "content": "",
+        "image": "assets\/images\/blog\/blog_69c02943ebdd3.png",
+        "date": "2026-03-21",
+        "author": "Yada User"
+    },
+    {
+        "id": 3,
+        "title": "jjjjjjj",
+        "content": "",
+        "image": "assets\/images\/blog\/blog_69beeae608c71.jpg",
+        "date": "2026-03-21",
+        "author": "Yada User"
+    },
+    {
+        "id": 4,
+        "title": "lklk",
+        "content": "",
+        "image": "assets\/images\/blog\/blog_69beeb06ced14.jpg",
+        "date": "2026-03-21",
+        "author": "Yada User"
+    },
+    {
+        "id": 5,
+        "title": "wrwr",
+        "content": "sddddddddddd",
+        "image": "assets\/images\/blog\/blog_69c028f841336.png",
+        "date": "2026-03-22",
+        "author": "Yada User"
+    },
+    {
+        "id": 6,
+        "title": "dssdss",
+        "content": "sffffffffff",
+        "image": "assets\/images\/blog\/blog_69c029034bc91.png",
+        "date": "2026-03-22",
+        "author": "Yada User"
+    },
+    {
+        "id": 7,
+        "title": "sffffffff",
+        "content": "sfffffff",
+        "image": "assets\/images\/blog\/blog_69c0290cb57e7.png",
+        "date": "2026-03-22",
+        "author": "Yada User"
+    },
+    {
+        "id": 8,
+        "title": "sfxvvvvvvvvvv",
+        "content": "xvvvvvvvvvvvvv",
+        "image": "assets\/images\/blog\/blog_69c0291792475.png",
+        "date": "2026-03-22",
+        "author": "Yada User"
+    },
+    {
+        "id": 9,
+        "title": "zbbbbbbbbbbbbbbbbb",
+        "content": "bzzzzzzzzzzzzz",
+        "image": "assets\/images\/blog\/blog_69c02924cd9f2.png",
+        "date": "2026-03-22",
+        "author": "Yada User"
+    }
+]
