@@ -226,7 +226,6 @@ $firstHeroSlide = $heroSlides[0] ?? null;
         <div class="max-h-[45vh] overflow-y-auto p-5 sm:p-8">
             <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                 <span id="blog-detail-date" class="font-bold uppercase tracking-widest text-amber-500"></span>
-                <span id="blog-detail-author" class="text-slate-400"></span>
             </div>
             <h2 id="blog-detail-title" class="mb-5 text-2xl font-bold text-white sm:text-3xl"></h2>
             <div id="blog-detail-content" class="prose prose-invert max-w-none text-slate-300"></div>
@@ -334,7 +333,6 @@ $firstHeroSlide = $heroSlides[0] ?? null;
         dialog.dataset.slide = '0';
         document.getElementById('blog-detail-title').textContent = post.title;
         document.getElementById('blog-detail-date').textContent = post.date || '';
-        document.getElementById('blog-detail-author').textContent = post.author ? `By ${post.author}` : '';
         document.getElementById('blog-detail-content').innerHTML = post.content || '';
 
         const track = document.getElementById('blog-detail-track');

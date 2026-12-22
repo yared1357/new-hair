@@ -112,7 +112,7 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
     </header>
     
     <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="fixed inset-0 z-[60] hidden">
+    <div id="mobile-menu" class="fixed inset-0 z-[130] hidden">
         <!-- Backdrop -->
         <div id="mobile-menu-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"></div>
         
@@ -137,44 +137,44 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
                 </div>
                 
                 <!-- Drawer Content -->
-                <div class="flex-1 overflow-y-auto py-8">
-                    <nav class="px-6">
-                        <ul class="space-y-2">
-                            <li><a href="index.php#home" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-all duration-300 group">
-                                <span class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
-                                    <i class="fas fa-home text-lg"></i>
+                <div class="flex-1 overflow-y-auto py-4">
+                    <nav class="px-4">
+                        <ul class="space-y-1">
+                            <li><a href="index.php#home" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-colors group">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-home text-sm"></i>
                                 </span>
-                                <span class="text-lg font-semibold uppercase tracking-wider">Home</span>
+                                <span class="text-sm font-medium">Home</span>
                             </a></li>
-                            <li><a href="index.php#services" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-all duration-300 group">
-                                <span class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
-                                    <i class="fas fa-scissors text-lg"></i>
+                            <li><a href="index.php#services" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-colors group">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-scissors text-sm"></i>
                                 </span>
-                                <span class="text-lg font-semibold uppercase tracking-wider">Services</span>
+                                <span class="text-sm font-medium">Services</span>
                             </a></li>
-                            <li><a href="index.php#gallery" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-all duration-300 group">
-                                <span class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
-                                    <i class="fas fa-images text-lg"></i>
+                            <li><a href="index.php#gallery" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-colors group">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-images text-sm"></i>
                                 </span>
-                                <span class="text-lg font-semibold uppercase tracking-wider">Gallery</span>
+                                <span class="text-sm font-medium">Gallery</span>
                             </a></li>
-                            <li><a href="index.php#blog" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-all duration-300 group">
-                                <span class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
-                                    <i class="fas fa-newspaper text-lg"></i>
+                            <li><a href="index.php#blog" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-colors group">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-newspaper text-sm"></i>
                                 </span>
-                                <span class="text-lg font-semibold uppercase tracking-wider">Blogs</span>
+                                <span class="text-sm font-medium">Blogs</span>
                             </a></li>
-                            <li><a href="index.php#stylists" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-all duration-300 group">
-                                <span class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
-                                    <i class="fas fa-user-tie text-lg"></i>
+                            <li><a href="index.php#stylists" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-colors group">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-user-tie text-sm"></i>
                                 </span>
-                                <span class="text-lg font-semibold uppercase tracking-wider">Stylists</span>
+                                <span class="text-sm font-medium">Stylists</span>
                             </a></li>
-                            <li><a href="index.php#contact" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-all duration-300 group">
-                                <span class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
-                                    <i class="fas fa-envelope text-lg"></i>
+                            <li><a href="index.php#contact" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-slate-800 hover:text-amber-500 transition-colors group">
+                                <span class="w-9 h-9 rounded-lg bg-slate-800 group-hover:bg-amber-500/10 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-envelope text-sm"></i>
                                 </span>
-                                <span class="text-lg font-semibold uppercase tracking-wider">Contact</span>
+                                <span class="text-sm font-medium">Contact</span>
                             </a></li>
                         </ul>
                     </nav>
@@ -193,19 +193,21 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
                 </div>
                 
                 <!-- Drawer Footer -->
-                <div class="p-8 bg-slate-900/50 backdrop-blur-md border-t border-slate-800">
+                <div class="sticky bottom-0 z-20 p-4 sm:p-6 bg-slate-900/95 backdrop-blur-md border-t border-slate-800">
                     <?php if (isset($_SESSION['user_id'])) { ?>
                         <a href="user/dashboard.php" class="btn-primary flex items-center justify-center gap-3 w-full py-4 text-sm uppercase tracking-widest font-bold">
                             <i class="fas fa-user-circle"></i>
                             Dashboard
                         </a>
                     <?php } else { ?>
-                        <div class="space-y-4">
-                            <a href="login.php" class="flex items-center justify-center gap-3 w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest border border-slate-700 hover:bg-slate-800 transition-all">
-                                <i class="fas fa-sign-in-alt"></i> Login
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="login.php" class="flex items-center justify-center gap-2 w-full py-4 rounded-xl font-bold text-sm border border-slate-700 hover:bg-slate-800 transition-all">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Login</span>
                             </a>
-                            <a href="signup.php" class="btn-primary flex items-center justify-center gap-3 w-full py-4 text-sm uppercase tracking-widest font-bold">
-                                <i class="fas fa-user-plus"></i> Join Us
+                            <a href="signup.php" class="btn-primary flex items-center justify-center gap-2 w-full py-4 rounded-xl text-sm font-bold">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Sign Up</span>
                             </a>
                         </div>
                     <?php } ?>

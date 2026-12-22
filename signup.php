@@ -13,13 +13,18 @@ if (isset($_SESSION['user_id'])) {
 
 $error = isset($_SESSION['signup_error']) ? $_SESSION['signup_error'] : '';
 unset($_SESSION['signup_error']);
+
+require_once __DIR__ . '/includes/db_connect.php';
+require_once __DIR__ . '/includes/site_branding.php';
+$siteBranding = loadSiteBranding($conn);
+$siteName = $siteBranding['site_name'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Eyoba Men's Hair Salon</title>
+    <title>Sign Up - <?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
@@ -84,20 +89,23 @@ unset($_SESSION['signup_error']);
     <div class="blob" style="top: -100px; left: -100px;"></div>
     <div class="blob" style="bottom: -100px; right: -100px; animation-delay: -5s;"></div>
 
-    <div class="w-full max-w-lg py-8">
-        <div class="mb-6">
+    <div class="w-full max-w-lg py-4">
+        <div class="mb-3">
             <a href="index.php" class="inline-flex items-center gap-2 text-slate-400 hover:text-amber-500 transition-colors group">
                 <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
                 <span class="font-medium">Back to Home</span>
             </a>
         </div>
-        <div class="text-center mb-10">
-            <div class="inline-flex items-center justify-center w-20 h-20 bg-amber-500/10 rounded-3xl mb-4 border border-amber-500/20">
-                <i class="fas fa-user-plus text-4xl text-amber-500"></i>
+        <div class="text-center mb-5">
+            <div class="inline-flex items-center justify-center h-16 w-16 bg-amber-500/10 rounded-full mb-2 border border-amber-500/20 overflow-hidden">
+                <?php if (!empty($siteBranding['logo_mime']) || !empty($siteBranding['logo_path'])): ?>
+                    <img src="<?php echo !empty($siteBranding['logo_mime']) ? 'site_logo.php' : htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?> logo" class="h-full w-full object-contain p-2">
+                <?php else: ?>
+                    <i class="fas fa-user-plus text-4xl text-amber-500"></i>
+                <?php endif; ?>
             </div>
-            <h1 class="text-4xl font-bold mb-2">Join the Elite</h1>
-            <p class="text-slate-400">Experience the best grooming service in town</p>
-        </div>
+            <h1 class="text-2xl font-bold mb-1">Sign Up</h1>
+            </div>
 
         <div class="glass-card rounded-3xl p-8 md:p-10 shadow-2xl">
             <?php if ($error): ?>
