@@ -2,7 +2,6 @@
 function getDefaultSiteBrandingColors(): array
 {
     return [
-        'primary_color' => '#ffffff',
         'header_bg_color' => '#0f172a',
         'header_text_color' => '#ffffff',
         'footer_bg_color' => '#0f172a',
@@ -64,6 +63,7 @@ function loadSiteBranding(mysqli $conn): array
         'site_name' => "Eyoba Men's Hair Styles",
         'logo_path' => '',
         'logo_mime' => '',
+        'primary_color' => '#ffffff',
         ...$defaultColors,
         'business_address' => 'Addis Ababa, Bole Bulbula',
         'phone_numbers' => '+251 926862255',

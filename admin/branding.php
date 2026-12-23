@@ -30,10 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Your session expired. Reload the page and try again.';
     } elseif (($_POST['action'] ?? '') === 'restore_colors') {
         $defaultColors = getDefaultSiteBrandingColors();
-        $stmt = $conn->prepare('UPDATE site_settings SET primary_color = ?, header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1');
+        $stmt = $conn->prepare('UPDATE site_settings SET header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1');
         $stmt->bind_param(
-            'sssss',
-            $defaultColors['primary_color'],
+            'ssss',
             $defaultColors['header_bg_color'],
             $defaultColors['header_text_color'],
             $defaultColors['footer_bg_color'],
@@ -49,13 +48,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Could not restore the default colors. Please try again.';
     } else {
         $siteNameInput = $_POST['site_name'] ?? '';
-        $primaryColorInput = $_POST['primary_color'] ?? '';
         $headerBgColorInput = $_POST['header_bg_color'] ?? '';
         $headerTextColorInput = $_POST['header_text_color'] ?? '';
         $footerBgColorInput = $_POST['footer_bg_color'] ?? '';
         $footerTextColorInput = $_POST['footer_text_color'] ?? '';
         $siteName = is_string($siteNameInput) ? trim($siteNameInput) : '';
-        $primaryColor = is_string($primaryColorInput) ? $primaryColorInput : '';
         $headerBgColor = is_string($headerBgColorInput) ? $headerBgColorInput : '';
         $headerTextColor = is_string($headerTextColorInput) ? $headerTextColorInput : '';
         $footerBgColor = is_string($footerBgColorInput) ? $footerBgColorInput : '';
@@ -66,12 +63,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($siteName === '' || mb_strlen($siteName) > 120) {
             $error = 'Enter a site name of 1 to 120 characters.';
-        } elseif (!preg_match('/^#[0-9a-fA-F]{6}$/', $primaryColor)
-            || !preg_match('/^#[0-9a-fA-F]{6}$/', $headerBgColor)
+        } elseif (!preg_match('/^#[0-9a-fA-F]{6}$/', $headerBgColor)
             || !preg_match('/^#[0-9a-fA-F]{6}$/', $headerTextColor)
             || !preg_match('/^#[0-9a-fA-F]{6}$/', $footerBgColor)
             || !preg_match('/^#[0-9a-fA-F]{6}$/', $footerTextColor)) {
-            $error = 'Choose valid colors for all five color settings.';
+            $error = 'Choose valid colors for all four color settings.';
         }
 
         if (!$error && isset($_FILES['logo']) && $_FILES['logo']['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -98,11 +94,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$error) {
-            $stmt = $conn->prepare("UPDATE site_settings SET site_name = ?, primary_color = ?, header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1");
+            $stmt = $conn->prepare("UPDATE site_settings SET site_name = ?, header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1");
             $stmt->bind_param(
-                'ssssss',
+                'sssss',
                 $siteName,
-                $primaryColor,
                 $headerBgColor,
                 $headerTextColor,
                 $footerBgColor,
@@ -201,10 +196,9 @@ $displaySiteName = is_string($postedSiteName) ? $postedSiteName : $settings['sit
 
                     <section class="border-b border-slate-700 pb-8">
                         <h2 class="text-lg font-semibold">Colors</h2>
-                        <p class="mt-1 text-sm text-slate-400">Set the accent, header and footer backgrounds, and each area’s text color.</p>
+                        <p class="mt-1 text-sm text-slate-400">Set the header and footer backgrounds and each area’s text color.</p>
                         <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             <?php foreach ([
-                                'primary_color' => 'Accent color',
                                 'header_bg_color' => 'Header background',
                                 'header_text_color' => 'Header text color',
                                 'footer_bg_color' => 'Footer background',

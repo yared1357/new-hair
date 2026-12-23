@@ -29,17 +29,16 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
             --footer-text-color: <?php echo htmlspecialchars($siteBranding['footer_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
         }
         .branding-header { color: var(--header-text-color); }
-        .branding-header > nav a:not(.btn-primary) { color: var(--header-text-color); }
-        .branding-header > nav a:not(.btn-primary):hover { color: var(--accent-gold) !important; }
-        .branding-header #mobile-menu-btn { color: var(--header-text-color); }
+        .branding-header * { color: var(--header-text-color) !important; }
         .branding-mobile-drawer { color: var(--header-text-color); }
-        .branding-mobile-drawer nav a { color: var(--header-text-color) !important; }
-        .branding-mobile-drawer nav a:hover { color: var(--accent-gold) !important; }
-        .branding-footer { color: var(--footer-text-color); }
-        .branding-footer .text-gray-400, .branding-footer .text-white, .branding-footer a { color: var(--footer-text-color) !important; }
-        .branding-footer a:hover { color: var(--accent-gold) !important; }
+        .branding-header .gradient-text,
+        .branding-mobile-drawer .gradient-text {
+            background: none !important;
+            -webkit-text-fill-color: var(--header-text-color) !important;
+        }
+        .branding-mobile-drawer * { color: var(--header-text-color) !important; }
+        .branding-footer,
         .branding-mobile-footer { color: var(--footer-text-color); }
-        .branding-mobile-footer .text-gray-500, .branding-mobile-footer .text-gray-400 { color: var(--footer-text-color) !important; }
         .text-amber-500 { color: var(--accent-gold) !important; }
         .text-amber-400 { color: var(--accent-gold-light) !important; }
         .bg-amber-500 { background-color: var(--accent-gold) !important; }
@@ -51,6 +50,8 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
         .hover\:bg-amber-500:hover { background-color: var(--accent-gold) !important; }
         .from-amber-500 { --tw-gradient-from: var(--accent-gold) var(--tw-gradient-from-position) !important; }
         .to-yellow-400 { --tw-gradient-to: var(--accent-gold-light) var(--tw-gradient-to-position) !important; }
+        .branding-footer *,
+        .branding-mobile-footer * { color: var(--footer-text-color) !important; }
     </style>
     
     <!-- Font Awesome for Icons -->
