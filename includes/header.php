@@ -25,8 +25,25 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
         :root {
             --accent-gold: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --accent-gold-light: color-mix(in srgb, var(--accent-gold) 70%, white);
+            --button-color: <?php echo htmlspecialchars($siteBranding['button_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --button-text-color: <?php echo getBrandingButtonTextColor($siteBranding['button_color']); ?>;
+            --body-bg-color: <?php echo htmlspecialchars($siteBranding['body_bg_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --body-text-color: <?php echo htmlspecialchars($siteBranding['body_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --header-text-color: <?php echo htmlspecialchars($siteBranding['header_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --footer-text-color: <?php echo htmlspecialchars($siteBranding['footer_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
+        }
+        body.site-theme {
+            background-color: var(--body-bg-color) !important;
+            color: var(--body-text-color) !important;
+        }
+        body.site-theme > section {
+            background-color: var(--body-bg-color) !important;
+        }
+        #services .service-card-theme,
+        #blog .blog-card-theme,
+        #stylists .stylist-card-theme,
+        #stylists .stylist-card-details {
+            background-color: var(--body-bg-color) !important;
         }
         .branding-header { color: var(--header-text-color); }
         .branding-header * { color: var(--header-text-color) !important; }
@@ -35,6 +52,42 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
         .branding-mobile-drawer .gradient-text {
             background: none !important;
             -webkit-text-fill-color: var(--header-text-color) !important;
+        }
+        #services .gradient-text,
+        #blog h2 .gradient-text,
+        #gallery h2 .gradient-text,
+        #stylists h2 .gradient-text {
+            background: none !important;
+            color: var(--button-color) !important;
+            -webkit-text-fill-color: var(--button-color) !important;
+        }
+        #services .service-price {
+            border-color: color-mix(in srgb, var(--button-color) 20%, transparent) !important;
+            background-color: color-mix(in srgb, var(--button-color) 10%, transparent) !important;
+            color: var(--body-text-color) !important;
+        }
+        #services .service-card-theme h3,
+        #services .service-card-theme p,
+        #services .service-price,
+        #blog .blog-card-theme h3,
+        #blog .blog-card-theme p,
+        #stylists .stylist-card-theme h3 {
+            color: var(--body-text-color) !important;
+        }
+        #contact-modal .gradient-text {
+            background: none !important;
+            color: var(--button-color) !important;
+            -webkit-text-fill-color: var(--button-color) !important;
+        }
+        #contact-modal input:focus,
+        #contact-modal textarea:focus {
+            border-color: var(--button-color) !important;
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--button-color) 40%, transparent) !important;
+        }
+        #contact-modal #contact-form .btn-primary,
+        #contact-modal #contact-form .btn-primary:hover {
+            background: var(--button-color) !important;
+            color: var(--button-text-color) !important;
         }
         .branding-mobile-drawer * { color: var(--header-text-color) !important; }
         .branding-footer,
@@ -48,6 +101,49 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
         .border-amber-500\/20 { border-color: color-mix(in srgb, var(--accent-gold) 20%, transparent) !important; }
         .hover\:text-amber-500:hover { color: var(--accent-gold) !important; }
         .hover\:bg-amber-500:hover { background-color: var(--accent-gold) !important; }
+        body > section .hover\:bg-amber-500:hover { background-color: var(--button-color) !important; }
+        body > section button.hover\:bg-amber-500:hover { color: var(--button-text-color) !important; }
+        body > section .hover\:text-amber-500:hover { color: var(--button-color) !important; }
+        body > section .group:hover .group-hover\:text-amber-500 { color: var(--button-color) !important; }
+        #blog-grid .branding-button:hover {
+            border-color: color-mix(in srgb, var(--button-color) 30%, transparent) !important;
+            background-color: color-mix(in srgb, var(--button-color) 10%, transparent) !important;
+            color: var(--button-color) !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .branding-button {
+            border-color: color-mix(in srgb, var(--button-color) 30%, transparent) !important;
+            background-color: color-mix(in srgb, var(--button-color) 10%, transparent) !important;
+            color: var(--button-color) !important;
+        }
+        .branding-button:hover {
+            border-color: color-mix(in srgb, var(--button-color) 30%, transparent) !important;
+            background-color: color-mix(in srgb, var(--button-color) 10%, transparent) !important;
+            color: var(--button-color) !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        #gallery-cta .btn-secondary {
+            border-color: var(--button-color) !important;
+            color: var(--button-color) !important;
+        }
+        #gallery-cta .btn-secondary:hover {
+            background: transparent !important;
+            color: var(--button-color) !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        body > #blog-detail-dialog .hover\:bg-amber-500:hover { background-color: var(--button-color) !important; }
+        body > #blog-detail-dialog button.hover\:bg-amber-500:hover { color: var(--button-text-color) !important; }
+        .branding-header .hover\:text-amber-500:hover,
+        .branding-mobile-drawer .hover\:text-amber-500:hover { color: var(--header-text-color) !important; }
+        .branding-footer .hover\:text-amber-500:hover,
+        .branding-mobile-footer .hover\:text-amber-500:hover { color: var(--footer-text-color) !important; }
+        #contact.bg-amber-500 {
+            background-color: var(--button-color) !important;
+            color: var(--button-text-color) !important;
+        }
         .from-amber-500 { --tw-gradient-from: var(--accent-gold) var(--tw-gradient-from-position) !important; }
         .to-yellow-400 { --tw-gradient-to: var(--accent-gold-light) var(--tw-gradient-to-position) !important; }
         .branding-footer *,
@@ -60,7 +156,7 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
     <!-- Favicon -->
     <link rel="icon" type="<?php echo htmlspecialchars($siteBranding['logo_mime'] ?: 'image/x-icon', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo !empty($siteBranding['logo_mime']) ? 'site_logo.php' : 'assets/images/favicon.ico'; ?>">
 </head>
-<body class="bg-gray-900 text-white">
+<body class="site-theme bg-gray-900 text-white">
     
     <!-- Header / Navigation -->
     <header class="branding-header fixed w-full top-0 z-50 transition-all duration-300" style="background-color: <?php echo htmlspecialchars($siteBranding['header_bg_color'], ENT_QUOTES, 'UTF-8'); ?>; color: <?php echo htmlspecialchars($siteBranding['header_text_color'], ENT_QUOTES, 'UTF-8'); ?>; backdrop-filter: blur(10px);">

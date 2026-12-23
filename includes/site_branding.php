@@ -2,11 +2,33 @@
 function getDefaultSiteBrandingColors(): array
 {
     return [
+        'button_color' => '#f59e0b',
+        'body_bg_color' => '#111827',
+        'body_text_color' => '#ffffff',
         'header_bg_color' => '#0f172a',
         'header_text_color' => '#ffffff',
         'footer_bg_color' => '#0f172a',
         'footer_text_color' => '#94a3b8',
     ];
+}
+
+function getBrandingButtonTextColor(string $backgroundColor): string
+{
+    $hex = ltrim($backgroundColor, '#');
+    $channels = [
+        hexdec(substr($hex, 0, 2)) / 255,
+        hexdec(substr($hex, 2, 2)) / 255,
+        hexdec(substr($hex, 4, 2)) / 255,
+    ];
+    $linearChannels = array_map(
+        static fn(float $channel): float => $channel <= 0.04045
+            ? $channel / 12.92
+            : (($channel + 0.055) / 1.055) ** 2.4,
+        $channels
+    );
+    $luminance = 0.2126 * $linearChannels[0] + 0.7152 * $linearChannels[1] + 0.0722 * $linearChannels[2];
+
+    return $luminance > 0.179 ? '#0f172a' : '#ffffff';
 }
 
 function loadSiteBranding(mysqli $conn): array
@@ -18,6 +40,9 @@ function loadSiteBranding(mysqli $conn): array
         logo_data MEDIUMBLOB DEFAULT NULL,
         logo_mime VARCHAR(50) DEFAULT NULL,
         primary_color CHAR(7) NOT NULL DEFAULT '#ffffff',
+        button_color CHAR(7) NOT NULL DEFAULT '#f59e0b',
+        body_bg_color CHAR(7) NOT NULL DEFAULT '#111827',
+        body_text_color CHAR(7) NOT NULL DEFAULT '#ffffff',
         header_bg_color CHAR(7) NOT NULL DEFAULT '#0f172a',
         header_text_color CHAR(7) NOT NULL DEFAULT '#ffffff',
         footer_bg_color CHAR(7) NOT NULL DEFAULT '#0f172a',
@@ -36,6 +61,9 @@ function loadSiteBranding(mysqli $conn): array
     $columns = [
         'logo_data' => 'MEDIUMBLOB NULL',
         'logo_mime' => 'VARCHAR(50) DEFAULT NULL',
+        'button_color' => "CHAR(7) NOT NULL DEFAULT '#f59e0b'",
+        'body_bg_color' => "CHAR(7) NOT NULL DEFAULT '#111827'",
+        'body_text_color' => "CHAR(7) NOT NULL DEFAULT '#ffffff'",
         'header_text_color' => "CHAR(7) NOT NULL DEFAULT '#ffffff'",
         'footer_text_color' => "CHAR(7) NOT NULL DEFAULT '#94a3b8'",
         'business_address' => 'TEXT DEFAULT NULL',
@@ -55,7 +83,7 @@ function loadSiteBranding(mysqli $conn): array
     }
 
     $conn->query("INSERT IGNORE INTO site_settings (id, site_name) VALUES (1, 'Eyoba Men''s Hair Styles')");
-    $result = $conn->query("SELECT site_name, logo_path, logo_mime, primary_color, header_bg_color, header_text_color, footer_bg_color, footer_text_color, business_address, phone_numbers, contact_items, facebook_url, instagram_url, x_url, youtube_url, tiktok_url FROM site_settings WHERE id = 1");
+    $result = $conn->query("SELECT site_name, logo_path, logo_mime, primary_color, button_color, body_bg_color, body_text_color, header_bg_color, header_text_color, footer_bg_color, footer_text_color, business_address, phone_numbers, contact_items, facebook_url, instagram_url, x_url, youtube_url, tiktok_url FROM site_settings WHERE id = 1");
     $settings = $result ? $result->fetch_assoc() : null;
 
     $defaultColors = getDefaultSiteBrandingColors();
@@ -64,6 +92,9 @@ function loadSiteBranding(mysqli $conn): array
         'logo_path' => '',
         'logo_mime' => '',
         'primary_color' => '#ffffff',
+        'button_color' => '#f59e0b',
+        'body_bg_color' => '#111827',
+        'body_text_color' => '#ffffff',
         ...$defaultColors,
         'business_address' => 'Addis Ababa, Bole Bulbula',
         'phone_numbers' => '+251 926862255',
@@ -84,7 +115,7 @@ function loadSiteBranding(mysqli $conn): array
             $settings[$contactField] = $defaults[$contactField];
         }
     }
-    foreach (['primary_color', 'header_bg_color', 'header_text_color', 'footer_bg_color', 'footer_text_color'] as $colorKey) {
+    foreach (['primary_color', 'button_color', 'body_bg_color', 'body_text_color', 'header_bg_color', 'header_text_color', 'footer_bg_color', 'footer_text_color'] as $colorKey) {
         if (!preg_match('/^#[0-9a-fA-F]{6}$/', (string) $settings[$colorKey])) {
             $settings[$colorKey] = $defaults[$colorKey];
         }

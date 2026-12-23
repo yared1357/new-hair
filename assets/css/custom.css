@@ -9,6 +9,7 @@
     --secondary-dark: #1e293b;
     --accent-gold: #f59e0b;
     --accent-gold-light: #fbbf24;
+    --button-color: #f59e0b;
     --text-white: #ffffff;
     --text-gray: #e2e8f0;
     --text-muted: #94a3b8;
@@ -17,6 +18,7 @@
 /* Smooth Scrolling */
 html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--button-color, var(--accent-gold)) var(--primary-dark);
 }
 
 /* Custom Scrollbar */
@@ -29,12 +31,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--accent-gold);
+    background: var(--button-color, var(--accent-gold));
     border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-gold-light);
+    background: var(--button-color, var(--accent-gold));
 }
 
 /* Body Base */
@@ -201,24 +203,25 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Button Styles */
 .btn-primary {
-    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
-    color: var(--primary-dark);
+    background: var(--button-color);
+    color: var(--button-text-color, var(--primary-dark));
     font-weight: 600;
     padding: 1rem 2.5rem;
     border-radius: 50px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--button-color) 30%, transparent);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+    background: var(--button-color);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--button-color) 50%, transparent);
 }
 
 .btn-secondary {
     background: transparent;
-    color: var(--accent-gold);
-    border: 2px solid var(--accent-gold);
+    color: var(--button-color);
+    border: 2px solid var(--button-color);
     font-weight: 600;
     padding: 1rem 2.5rem;
     border-radius: 50px;
@@ -226,8 +229,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary:hover {
-    background: var(--accent-gold);
-    color: var(--primary-dark);
+    background: var(--button-color);
+    color: var(--button-text-color, var(--primary-dark));
     transform: translateY(-2px);
 }
 
@@ -283,7 +286,7 @@ h1, h2, h3, h4, h5, h6 {
 .section-divider {
     width: 80px;
     height: 4px;
-    background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+    background: var(--button-color, var(--accent-gold));
     margin: 1rem auto;
     border-radius: 2px;
 }

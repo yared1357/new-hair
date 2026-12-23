@@ -122,7 +122,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                     }
                     ?>
                     <?php if ($serviceName !== ''): ?>
-                        <article class="glass-effect flex min-h-64 flex-col overflow-hidden rounded-2xl border border-slate-700/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/30">
+                        <article class="service-card-theme glass-effect flex min-h-64 flex-col overflow-hidden rounded-2xl border border-slate-700/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/30">
                             <?php if ($serviceImage !== ''): ?>
                                 <div class="h-[180px] w-full bg-slate-900/60 sm:h-[220px] lg:h-[240px]">
                                     <img src="<?php echo htmlspecialchars($serviceImage, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($serviceName, ENT_QUOTES, 'UTF-8'); ?>" class="h-full w-full object-contain">
@@ -134,7 +134,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                     <?php echo htmlspecialchars($serviceName, ENT_QUOTES, 'UTF-8'); ?>
                                 </h3>
                                 <?php if ($servicePrice !== null && $servicePrice !== ''): ?>
-                                    <span class="flex-shrink-0 rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-1 text-xs font-bold text-amber-500 sm:px-3 sm:text-sm">
+                                    <span class="service-price flex-shrink-0 rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-1 text-xs font-bold text-amber-500 sm:px-3 sm:text-sm">
                                         <?php echo htmlspecialchars((string) $servicePrice, ENT_QUOTES, 'UTF-8'); ?> ETB
                                     </span>
                                 <?php endif; ?>
@@ -147,13 +147,13 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                 <div class="mb-6 flex-1"></div>
                             <?php endif; ?>
                             <div class="mt-auto flex gap-2">
-                                <a href="<?php echo isset($_SESSION['user_id']) ? 'user/book_now.php?service=' . urlencode($serviceName) : 'login.php'; ?>" class="flex flex-1 items-center justify-between rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-gray-200 transition-colors hover:border-amber-500/40 hover:text-amber-500">
+                                <a href="<?php echo isset($_SESSION['user_id']) ? 'user/book_now.php?service=' . urlencode($serviceName) : 'login.php'; ?>" class="branding-button flex flex-1 items-center justify-between rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-gray-200 transition-colors hover:border-amber-500/40 hover:text-amber-500">
                                     <span>Book Now</span>
                                     <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
                                 </a>
                                 <?php if (!empty($publicPhones)): ?>
                                     <details class="phone-menu relative flex-shrink-0">
-                                        <summary class="flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:border-amber-500/60 hover:bg-amber-500/20" aria-label="Show phone numbers">
+                                        <summary class="branding-button flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:border-amber-500/60 hover:bg-amber-500/20" aria-label="Show phone numbers">
                                             <i class="fas fa-phone" aria-hidden="true"></i>
                                         </summary>
                                         <div class="absolute bottom-[52px] right-0 z-20 w-52 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
@@ -270,7 +270,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 
 <!-- Floating Contact Launcher -->
 <button id="contact" type="button" aria-label="Open contact and feedback form" title="Contact & Feedback"
-        class="fixed bottom-24 right-5 z-[110] flex h-14 w-14 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-xl shadow-amber-500/25 transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-amber-500/40 md:bottom-8 md:right-8">
+        class="branding-button fixed bottom-24 right-5 z-[110] flex h-14 w-14 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-xl shadow-amber-500/25 transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-amber-500/40 md:bottom-8 md:right-8">
     <i class="fas fa-comment-dots text-2xl" aria-hidden="true"></i>
 </button>
 
@@ -283,7 +283,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                 <h2 id="contact-modal-title" class="text-2xl font-bold sm:text-3xl">Contact <span class="gradient-text">& Feedback</span></h2>
                 <p class="mt-2 text-sm text-gray-400">Have a question or feedback? Send us a message.</p>
             </div>
-            <button id="contact-close" type="button" aria-label="Close contact form" class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-800 text-gray-300 transition-colors hover:bg-slate-700 hover:text-white">
+            <button id="contact-close" type="button" aria-label="Close contact form" class="branding-button flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-800 text-gray-300 transition-colors hover:bg-slate-700 hover:text-white">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>
@@ -446,7 +446,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                             const sliderId = `blog-slider-${p.id}`;
 
                             return `
-                            <article class="glass-effect rounded-2xl overflow-hidden group hover:shadow-2xl transition-all duration-500 border border-slate-700/50 hover:border-amber-500/30 animate-on-scroll stagger-${(index % 8) + 1}" data-animate>
+                            <article class="blog-card-theme glass-effect rounded-2xl overflow-hidden group hover:shadow-2xl transition-all duration-500 border border-slate-700/50 hover:border-amber-500/30 animate-on-scroll stagger-${(index % 8) + 1}" data-animate>
                                 <div id="${sliderId}" class="relative h-48 md:h-64 overflow-hidden bg-slate-800" data-blog-slider data-slide="0">
                                     ${images.length ? `
                                         <div class="flex h-full transition-transform duration-500 ease-in-out" data-blog-track>
@@ -464,7 +464,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                         <div class="text-gray-400 text-xs md:text-sm">
                                             <p class="description-text text-left" data-blog-description>${plainText.substring(0, 70)}...</p>
                                             <div class="mt-3 flex justify-center">
-                                                <button type="button" onclick="openBlogDialog(${p.id})" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 font-bold text-amber-500 hover:bg-amber-500 hover:!text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-500/40">Read More</button>
+                                                <button type="button" onclick="openBlogDialog(${p.id})" class="branding-button rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 font-bold text-amber-500 hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40">Read More</button>
                                             </div>
                                         </div>
                                     ` : `
@@ -620,14 +620,14 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                     stylistsList.innerHTML = data.map((s, index) => `
                         <div class="group relative w-full animate-on-scroll stagger-${(index % 4) + 1}" data-animate>
                             <!-- Card Container -->
-                            <div class="relative rounded-2xl overflow-hidden bg-slate-800 border border-white/5 hover:border-amber-500/30 transition-all duration-500 shadow-2xl h-full flex flex-col">
+                            <div class="stylist-card-theme relative rounded-2xl overflow-hidden bg-slate-800 border border-white/5 hover:border-amber-500/30 transition-all duration-500 shadow-2xl h-full flex flex-col">
                                 <!-- Image Container - Match the gallery card proportions -->
                                 <div class="aspect-square md:h-80 overflow-hidden relative bg-slate-800">
                                     ${s.photo ? `<img src="${s.photo}" alt="${s.name}" onerror="this.parentElement.innerHTML = '<i class=&quot;fas fa-user-tie text-6xl md:text-8xl text-slate-500&quot;></i>'" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">` : '<div class="absolute inset-0 flex items-center justify-center text-slate-500"><i class="fas fa-user-tie text-6xl md:text-8xl" aria-hidden="true"></i></div>'}
                                 </div>
                                 
                                 <!-- Name below the image -->
-                                <div class="p-4 md:p-6 text-center border-t border-white/5 bg-slate-800">
+                                <div class="stylist-card-details p-4 md:p-6 text-center border-t border-white/5 bg-slate-800">
                                     <h3 class="text-base md:text-xl font-black text-white group-hover:text-amber-500 transition-colors uppercase tracking-tight break-words">${s.name}</h3>
                                     <div class="w-6 h-0.5 md:w-8 md:h-1 bg-amber-500 mx-auto mt-2 md:mt-3 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
                                 </div>

@@ -33,6 +33,8 @@ $siteName = $siteBranding['site_name'];
 
         :root {
             --accent-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --body-bg-color: <?php echo htmlspecialchars($siteBranding['body_bg_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --body-text-color: <?php echo htmlspecialchars($siteBranding['body_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
         }
         .text-amber-500 { color: var(--accent-color) !important; }
         .border-amber-500\/20 { border-color: color-mix(in srgb, var(--accent-color) 20%, transparent) !important; }
@@ -41,8 +43,8 @@ $siteName = $siteBranding['site_name'];
         
         body {
             font-family: 'Outfit', sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            background: var(--body-bg-color);
+            color: var(--body-text-color);
         }
 
         .glass-card {

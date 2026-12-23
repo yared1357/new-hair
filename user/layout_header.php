@@ -29,6 +29,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
         :root {
             --accent-gold: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --accent-gold-light: color-mix(in srgb, var(--accent-gold) 70%, white);
+            --button-color: <?php echo htmlspecialchars($siteBranding['button_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --body-bg-color: <?php echo htmlspecialchars($siteBranding['body_bg_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --body-text-color: <?php echo htmlspecialchars($siteBranding['body_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
         }
         .text-amber-500 { color: var(--accent-gold) !important; }
         .bg-amber-500 { background-color: var(--accent-gold) !important; }
@@ -40,8 +43,8 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
         body {
             font-family: 'Outfit', sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            background: var(--body-bg-color);
+            color: var(--body-text-color);
         }
 
         .user-sidebar {
