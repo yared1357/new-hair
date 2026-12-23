@@ -111,6 +111,10 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             </a>
 
             <?php if (!empty($_SESSION['admin_is_super_admin'])): ?>
+            <a href="admins.php" class="flex items-center space-x-3 px-4 py-3 rounded-xl <?php echo $currentPage == 'admins.php' ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' : 'text-gray-400 hover:bg-slate-800 hover:text-white transition-colors'; ?>">
+                <i class="fas fa-users-cog w-5 text-center"></i>
+                <span class="sidebar-text font-medium">Manage Admins</span>
+            </a>
             <a href="branding.php" class="flex items-center space-x-3 px-4 py-3 rounded-xl <?php echo $currentPage == 'branding.php' ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' : 'text-gray-400 hover:bg-slate-800 hover:text-white transition-colors'; ?>">
                 <i class="fas fa-palette w-5 text-center"></i>
                 <span class="sidebar-text font-medium">Site Branding</span>

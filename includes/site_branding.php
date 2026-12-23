@@ -1,4 +1,15 @@
 <?php
+function getDefaultSiteBrandingColors(): array
+{
+    return [
+        'primary_color' => '#ffffff',
+        'header_bg_color' => '#0f172a',
+        'header_text_color' => '#ffffff',
+        'footer_bg_color' => '#0f172a',
+        'footer_text_color' => '#94a3b8',
+    ];
+}
+
 function loadSiteBranding(mysqli $conn): array
 {
     $conn->query("CREATE TABLE IF NOT EXISTS site_settings (
@@ -7,7 +18,7 @@ function loadSiteBranding(mysqli $conn): array
         logo_path VARCHAR(255) DEFAULT NULL,
         logo_data MEDIUMBLOB DEFAULT NULL,
         logo_mime VARCHAR(50) DEFAULT NULL,
-        primary_color CHAR(7) NOT NULL DEFAULT '#f59e0b',
+        primary_color CHAR(7) NOT NULL DEFAULT '#ffffff',
         header_bg_color CHAR(7) NOT NULL DEFAULT '#0f172a',
         header_text_color CHAR(7) NOT NULL DEFAULT '#ffffff',
         footer_bg_color CHAR(7) NOT NULL DEFAULT '#0f172a',
@@ -48,15 +59,12 @@ function loadSiteBranding(mysqli $conn): array
     $result = $conn->query("SELECT site_name, logo_path, logo_mime, primary_color, header_bg_color, header_text_color, footer_bg_color, footer_text_color, business_address, phone_numbers, contact_items, facebook_url, instagram_url, x_url, youtube_url, tiktok_url FROM site_settings WHERE id = 1");
     $settings = $result ? $result->fetch_assoc() : null;
 
+    $defaultColors = getDefaultSiteBrandingColors();
     $defaults = [
         'site_name' => "Eyoba Men's Hair Styles",
         'logo_path' => '',
         'logo_mime' => '',
-        'primary_color' => '#f59e0b',
-        'header_bg_color' => '#0f172a',
-        'header_text_color' => '#ffffff',
-        'footer_bg_color' => '#0f172a',
-        'footer_text_color' => '#94a3b8',
+        ...$defaultColors,
         'business_address' => 'Addis Ababa, Bole Bulbula',
         'phone_numbers' => '+251 926862255',
         'contact_items' => null,

@@ -6,6 +6,17 @@
 
 session_start();
 
+if (($_GET['cancel_password_reset'] ?? '') === '1') {
+    unset(
+        $_SESSION['admin_reset_verified_id'],
+        $_SESSION['admin_reset_verified_until'],
+        $_SESSION['admin_reset_csrf'],
+        $_SESSION['admin_reset_error']
+    );
+    header('Location: login.php');
+    exit;
+}
+
 // Redirect if already logged in
 if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true) {
     header('Location: dashboard.php');
@@ -103,6 +114,10 @@ endif; ?>
                 <button type="submit" class="btn-primary w-full mb-4">
                     <i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard
                 </button>
+
+                <div class="mb-4 text-right">
+                    <a href="reset_password.php" class="text-sm text-amber-500 hover:text-amber-400">Forgot password?</a>
+                </div>
                 
                 <div class="text-center">
                     <a href="../index.php" class="text-amber-500 hover:text-amber-400 text-sm transition-colors">

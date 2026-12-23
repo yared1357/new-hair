@@ -464,7 +464,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                         <div class="text-gray-400 text-xs md:text-sm">
                                             <p class="description-text text-left" data-blog-description>${plainText.substring(0, 70)}...</p>
                                             <div class="mt-3 flex justify-center">
-                                                <button type="button" onclick="openBlogDialog(${p.id})" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 font-bold text-amber-500 hover:bg-amber-500 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-500/40">Read More</button>
+                                                <button type="button" onclick="openBlogDialog(${p.id})" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 font-bold text-amber-500 hover:bg-amber-500 hover:!text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-500/40">Read More</button>
                                             </div>
                                         </div>
                                     ` : `

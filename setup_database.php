@@ -74,6 +74,11 @@ $sql = "CREATE TABLE IF NOT EXISTS admin_users (
     password_hash VARCHAR(255) NOT NULL,
     full_name VARCHAR(100),
     is_super_admin TINYINT(1) NOT NULL DEFAULT 0,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    must_change_password TINYINT(1) NOT NULL DEFAULT 0,
+    reset_code_hash CHAR(64) DEFAULT NULL,
+    reset_code_expires_at DATETIME DEFAULT NULL,
+    reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     last_login TIMESTAMP NULL,
     INDEX idx_username (username)
@@ -103,7 +108,20 @@ $role_column = $conn->query("SHOW COLUMNS FROM admin_users LIKE 'is_super_admin'
 if ($role_column && $role_column->num_rows === 0) {
     $conn->query("ALTER TABLE admin_users ADD COLUMN is_super_admin TINYINT(1) NOT NULL DEFAULT 0 AFTER full_name");
 }
-$conn->query("UPDATE admin_users SET is_super_admin = 1 WHERE username = '0926862255' OR username = 'admin'");
+$adminColumns = [
+    'is_active' => 'TINYINT(1) NOT NULL DEFAULT 1',
+    'must_change_password' => 'TINYINT(1) NOT NULL DEFAULT 0',
+    'reset_code_hash' => 'CHAR(64) DEFAULT NULL',
+    'reset_code_expires_at' => 'DATETIME DEFAULT NULL',
+    'reset_attempts' => 'TINYINT UNSIGNED NOT NULL DEFAULT 0',
+];
+foreach ($adminColumns as $column => $definition) {
+    $columnResult = $conn->query("SHOW COLUMNS FROM admin_users LIKE '$column'");
+    if ($columnResult && $columnResult->num_rows === 0) {
+        $conn->query("ALTER TABLE admin_users ADD COLUMN $column $definition");
+    }
+}
+$conn->query("UPDATE admin_users SET is_super_admin = (username = '0926862255')");
 
 $sql = "CREATE TABLE IF NOT EXISTS site_settings (
     id TINYINT UNSIGNED PRIMARY KEY,
@@ -111,7 +129,7 @@ $sql = "CREATE TABLE IF NOT EXISTS site_settings (
     logo_path VARCHAR(255) DEFAULT NULL,
     logo_data MEDIUMBLOB DEFAULT NULL,
     logo_mime VARCHAR(50) DEFAULT NULL,
-    primary_color CHAR(7) NOT NULL DEFAULT '#f59e0b',
+    primary_color CHAR(7) NOT NULL DEFAULT '#ffffff',
     header_bg_color CHAR(7) NOT NULL DEFAULT '#0f172a',
     header_text_color CHAR(7) NOT NULL DEFAULT '#ffffff',
     footer_bg_color CHAR(7) NOT NULL DEFAULT '#0f172a',

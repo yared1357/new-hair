@@ -29,14 +29,22 @@ require_once __DIR__ . '/../includes/admin_roles.php';
 ensureSuperAdminRole($conn);
 
 // Prepare and execute query
-$stmt = $conn->prepare("SELECT id, username, password_hash, full_name, is_super_admin FROM admin_users WHERE username = ?");
+$stmt = $conn->prepare("SELECT id, username, password_hash, full_name, is_super_admin, is_active, must_change_password FROM admin_users WHERE username = ?");
 $stmt->bind_param("s", $username);
 $stmt->execute();
 $result = $stmt->get_result();
 $foundUser = $result->fetch_assoc();
 
-if ($foundUser && password_verify($password, $foundUser['password_hash'])) {
+if ($foundUser && (int) $foundUser['is_active'] === 1 && password_verify($password, $foundUser['password_hash'])) {
+    if ((int) $foundUser['must_change_password'] === 1) {
+        session_regenerate_id(true);
+        $_SESSION['admin_temp_id'] = (int) $foundUser['id'];
+        header('Location: first_login_password.php');
+        exit;
+    }
+
     // Password is correct, create session
+    session_regenerate_id(true);
     $_SESSION['admin_logged_in'] = true;
     $_SESSION['admin_id'] = $foundUser['id'];
     $_SESSION['admin_username'] = $foundUser['username'];
@@ -53,7 +61,7 @@ if ($foundUser && password_verify($password, $foundUser['password_hash'])) {
     exit;
 } else {
     // Invalid credentials
-    $_SESSION['login_error'] = 'Invalid phone number or password';
+    $_SESSION['login_error'] = 'Invalid phone number or password, or this admin account is disabled';
     header('Location: login.php');
     exit;
 }

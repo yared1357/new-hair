@@ -6,7 +6,20 @@ function ensureSuperAdminRole(mysqli $conn): void
         $conn->query("ALTER TABLE admin_users ADD COLUMN is_super_admin TINYINT(1) NOT NULL DEFAULT 0 AFTER full_name");
     }
 
-    $conn->query("UPDATE admin_users SET is_super_admin = 1 WHERE username = 'admin'");
+    foreach ([
+        'is_active' => 'TINYINT(1) NOT NULL DEFAULT 1',
+        'must_change_password' => 'TINYINT(1) NOT NULL DEFAULT 0',
+        'reset_code_hash' => 'CHAR(64) DEFAULT NULL',
+        'reset_code_expires_at' => 'DATETIME DEFAULT NULL',
+        'reset_attempts' => 'TINYINT UNSIGNED NOT NULL DEFAULT 0',
+    ] as $name => $definition) {
+        $existingColumn = $conn->query("SHOW COLUMNS FROM admin_users LIKE '$name'");
+        if ($existingColumn && $existingColumn->num_rows === 0) {
+            $conn->query("ALTER TABLE admin_users ADD COLUMN $name $definition");
+        }
+    }
+
+    $conn->query("UPDATE admin_users SET is_super_admin = (username = '0926862255')");
 }
 
 function isSuperAdmin(mysqli $conn, int $adminId): bool

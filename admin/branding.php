@@ -28,6 +28,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrfToken = $_POST['csrf_token'] ?? '';
     if (!is_string($csrfToken) || !hash_equals($_SESSION['branding_csrf'], $csrfToken)) {
         $error = 'Your session expired. Reload the page and try again.';
+    } elseif (($_POST['action'] ?? '') === 'restore_colors') {
+        $defaultColors = getDefaultSiteBrandingColors();
+        $stmt = $conn->prepare('UPDATE site_settings SET primary_color = ?, header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1');
+        $stmt->bind_param(
+            'sssss',
+            $defaultColors['primary_color'],
+            $defaultColors['header_bg_color'],
+            $defaultColors['header_text_color'],
+            $defaultColors['footer_bg_color'],
+            $defaultColors['footer_text_color']
+        );
+        if ($stmt->execute()) {
+            $stmt->close();
+            $_SESSION['branding_notice'] = 'Default colors restored.';
+            header('Location: branding.php');
+            exit;
+        }
+        $stmt->close();
+        $error = 'Could not restore the default colors. Please try again.';
     } else {
         $siteNameInput = $_POST['site_name'] ?? '';
         $primaryColorInput = $_POST['primary_color'] ?? '';
@@ -209,6 +228,11 @@ $displaySiteName = is_string($postedSiteName) ? $postedSiteName : $settings['sit
                     </section>
 
                     <div class="flex justify-end">
+                        <button type="submit" name="action" value="restore_colors" formnovalidate
+                                onclick="return confirm('Are you sure you want to restore the default colors? This will replace your current custom colors.')"
+                                class="mr-auto rounded-md border border-slate-600 px-5 py-2.5 font-semibold text-slate-200 hover:bg-slate-800">
+                            <i class="fas fa-rotate-left mr-2" aria-hidden="true"></i>Restore default colors
+                        </button>
                         <button type="submit" class="rounded-md bg-amber-500 px-5 py-2.5 font-semibold text-slate-950 hover:bg-amber-400">
                             <i class="fas fa-save mr-2" aria-hidden="true"></i>Save branding
                         </button>

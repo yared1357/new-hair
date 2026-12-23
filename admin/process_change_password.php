@@ -68,7 +68,7 @@ if (!password_verify($current_password, $user['password_hash'])) {
 
 // Update password in DB
 $new_hash = password_hash($new_password, PASSWORD_DEFAULT);
-$updateStmt = $conn->prepare("UPDATE admin_users SET password_hash = ? WHERE id = ?");
+$updateStmt = $conn->prepare("UPDATE admin_users SET password_hash = ?, must_change_password = 0 WHERE id = ?");
 $updateStmt->bind_param("si", $new_hash, $userId);
 
 if ($updateStmt->execute()) {
