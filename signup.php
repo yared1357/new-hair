@@ -30,6 +30,14 @@ $siteName = $siteBranding['site_name'];
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --accent-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>;
+        }
+        .text-amber-500 { color: var(--accent-color) !important; }
+        .border-amber-500\/20 { border-color: color-mix(in srgb, var(--accent-color) 20%, transparent) !important; }
+        .bg-amber-500\/10 { background-color: color-mix(in srgb, var(--accent-color) 10%, transparent) !important; }
+        .hover\:text-amber-500:hover { color: var(--accent-color) !important; }
         
         body {
             font-family: 'Outfit', sans-serif;
@@ -44,13 +52,13 @@ $siteName = $siteBranding['site_name'];
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            background: linear-gradient(135deg, color-mix(in srgb, <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?> 72%, white) 0%, <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?> 100%);
             transition: all 0.3s ease;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);
+            box-shadow: 0 10px 15px -3px color-mix(in srgb, <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?> 40%, transparent);
         }
 
         .input-accent {
@@ -60,7 +68,7 @@ $siteName = $siteBranding['site_name'];
         }
 
         .input-accent:focus {
-            border-color: #f59e0b;
+            border-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>;
             outline: none;
         }
 
@@ -72,7 +80,7 @@ $siteName = $siteBranding['site_name'];
             position: absolute;
             width: 500px;
             height: 500px;
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0) 100%);
+            background: linear-gradient(180deg, color-mix(in srgb, <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?> 15%, transparent) 0%, transparent 100%);
             filter: blur(80px);
             border-radius: 50%;
             z-index: -1;

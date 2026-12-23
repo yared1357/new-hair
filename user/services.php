@@ -79,7 +79,7 @@ $servicePhones = array_values(array_filter(getSiteContactItems($siteBranding), s
                     </a>
                     <?php if (!empty($servicePhones)): ?>
                         <details class="phone-menu relative flex-shrink-0">
-                            <summary class="flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:bg-amber-500 hover:text-slate-950" aria-label="Show phone numbers">
+                            <summary class="flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:border-amber-500/60 hover:bg-amber-500/20" aria-label="Show phone numbers">
                                 <i class="fas fa-phone"></i>
                             </summary>
                             <div class="absolute bottom-[52px] right-0 z-20 w-52 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">

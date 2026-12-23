@@ -93,8 +93,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 <section id="services" class="py-20 bg-slate-800 border-y border-white/5">
     <div class="container mx-auto px-4">
         <div class="text-center mb-14 animate-on-scroll" data-animate>
-            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-500">Salon Menu</p>
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="gradient-text">Services</span></h2>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Our <span class="gradient-text">Services</span></h2>
             <div class="section-divider"></div>
         </div>
 
@@ -154,7 +153,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                 </a>
                                 <?php if (!empty($publicPhones)): ?>
                                     <details class="phone-menu relative flex-shrink-0">
-                                        <summary class="flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:bg-amber-500 hover:text-slate-950" aria-label="Show phone numbers">
+                                        <summary class="flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:border-amber-500/60 hover:bg-amber-500/20" aria-label="Show phone numbers">
                                             <i class="fas fa-phone" aria-hidden="true"></i>
                                         </summary>
                                         <div class="absolute bottom-[52px] right-0 z-20 w-52 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
@@ -186,7 +185,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
     <div class="container mx-auto px-4">
         <!-- Section Header -->
         <div class="text-center mb-16 animate-on-scroll">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Latest <span class="gradient-text">Blogs</span></h2>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Latest <span class="gradient-text">Blogs</span></h2>
             <div class="section-divider"></div>
         </div>
         
@@ -238,7 +237,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
     <div class="container mx-auto px-4">
         <!-- Section Header -->
         <div class="text-center mb-16 animate-on-scroll">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="gradient-text">Gallery</span></h2>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Our <span class="gradient-text">Gallery</span></h2>
             <div class="section-divider"></div>
         </div>
         
@@ -257,7 +256,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
     <div class="mx-auto w-[98vw] px-1 text-center sm:px-2">
         <!-- Section Header -->
         <div class="text-center mb-16 animate-on-scroll" data-animate>
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Meet Our <span class="gradient-text">Artists</span></h2>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Meet Our <span class="gradient-text">Stylists</span></h2>
             <div class="section-divider"></div>
              </div>
         
@@ -580,9 +579,9 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                         if (data.length > 8 && galleryCta) {
                             galleryCta.classList.remove('hidden');
                             galleryCta.innerHTML = `
-                                <button type="button" id="toggle-gallery" class="btn-secondary inline-flex items-center gap-2">
+                                <button type="button" id="toggle-gallery" class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold sm:px-5 sm:text-sm">
                                     <span>${galleryShowingAll ? 'See Less' : 'See More'}</span>
-                                    <i class="fas ${galleryShowingAll ? 'fa-chevron-up' : 'fa-chevron-down'} text-sm"></i>
+                                    <i class="fas ${galleryShowingAll ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs"></i>
                                 </button>
                             `;
                             document.getElementById('toggle-gallery').onclick = () => {
