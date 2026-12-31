@@ -30,6 +30,7 @@ $headerPhones = array_values(array_filter(getSiteContactItems($siteBranding), st
             --button-text-color: <?php echo getBrandingButtonTextColor($siteBranding['button_color']); ?>;
             --body-bg-color: <?php echo htmlspecialchars($siteBranding['body_bg_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --body-text-color: <?php echo htmlspecialchars($siteBranding['body_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
+            --header-bg-color: <?php echo htmlspecialchars($siteBranding['header_bg_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --header-text-color: <?php echo htmlspecialchars($siteBranding['header_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
             --footer-text-color: <?php echo htmlspecialchars($siteBranding['footer_text_color'], ENT_QUOTES, 'UTF-8'); ?>;
         }
@@ -149,6 +150,24 @@ $headerPhones = array_values(array_filter(getSiteContactItems($siteBranding), st
         .to-yellow-400 { --tw-gradient-to: var(--accent-gold-light) var(--tw-gradient-to-position) !important; }
         .branding-footer *,
         .branding-mobile-footer * { color: var(--footer-text-color) !important; }
+        .branding-mobile-footer .mobile-signup-icon {
+            background-color: var(--header-bg-color) !important;
+        }
+        .branding-mobile-footer .mobile-signup-icon i,
+        .branding-mobile-footer .mobile-signup-label {
+            color: var(--header-text-color) !important;
+        }
+        .branding-header .header-signup,
+        .branding-mobile-drawer .header-signup {
+            background: var(--header-bg-color) !important;
+            color: var(--header-text-color) !important;
+            box-shadow: none !important;
+        }
+        .branding-header .header-signup:hover,
+        .branding-mobile-drawer .header-signup:hover {
+            background: var(--header-bg-color) !important;
+            color: var(--header-text-color) !important;
+        }
     </style>
     
     <!-- Font Awesome for Icons -->
@@ -210,7 +229,7 @@ $headerPhones = array_values(array_filter(getSiteContactItems($siteBranding), st
                         </a>
                     <?php } else { ?>
                         <a href="login.php" class="hover:text-amber-500 transition-colors font-medium">Login</a>
-                        <a href="signup.php" class="btn-primary inline-block px-5 py-2 text-sm">
+                        <a href="signup.php" class="header-signup btn-primary inline-block px-5 py-2 text-sm">
                            Sign Up
                         </a>
                     <?php } ?>
@@ -335,7 +354,7 @@ $headerPhones = array_values(array_filter(getSiteContactItems($siteBranding), st
                                 <i class="fas fa-sign-in-alt"></i>
                                 <span>Login</span>
                             </a>
-                            <a href="signup.php" class="btn-primary flex items-center justify-center gap-2 w-full py-4 rounded-xl text-sm font-bold">
+                            <a href="signup.php" class="header-signup btn-primary flex items-center justify-center gap-2 w-full py-4 rounded-xl text-sm font-bold">
                                 <i class="fas fa-user-plus"></i>
                                 <span>Sign Up</span>
                             </a>

@@ -30,9 +30,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Your session expired. Reload the page and try again.';
     } elseif (($_POST['action'] ?? '') === 'restore_colors') {
         $defaultColors = getDefaultSiteBrandingColors();
-        $stmt = $conn->prepare('UPDATE site_settings SET button_color = ?, body_bg_color = ?, body_text_color = ?, header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1');
+        $stmt = $conn->prepare('UPDATE site_settings SET primary_color = ?, button_color = ?, body_bg_color = ?, body_text_color = ?, header_bg_color = ?, header_text_color = ?, footer_bg_color = ?, footer_text_color = ? WHERE id = 1');
         $stmt->bind_param(
-            'sssssss',
+            'ssssssss',
+            $defaultColors['primary_color'],
             $defaultColors['button_color'],
             $defaultColors['body_bg_color'],
             $defaultColors['body_text_color'],

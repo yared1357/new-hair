@@ -7,7 +7,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 ?>
 
 <!-- Hero Section -->
-<section id="home" class="relative mt-20 h-[60vh] sm:h-[78vh] md:h-[85vh] lg:h-[90vh] flex items-center justify-center overflow-hidden">
+<section id="home" class="relative mt-20 h-[45vh] sm:h-[78vh] md:h-[85vh] lg:h-[90vh] flex items-center justify-center overflow-hidden">
     <div id="hero-slide-images" class="absolute inset-0 z-0" aria-hidden="true">
         <?php if ($heroSlides): ?>
             <?php foreach ($heroSlides as $index => $slide): ?>
@@ -91,7 +91,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 
 <!-- Public Services Section -->
 <section id="services" class="py-20 bg-slate-800 border-y border-white/5">
-    <div class="container mx-auto px-4">
+    <div class="mx-auto w-[98vw] px-1 sm:px-2">
         <div class="text-center mb-14 animate-on-scroll" data-animate>
             <h2 class="text-2xl md:text-3xl font-bold mb-4">Our Services</h2>
         </div>
@@ -129,7 +129,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                             <?php endif; ?>
                             <div class="flex flex-1 flex-col p-4 sm:p-6">
                             <div class="mb-3 flex items-start justify-between gap-3">
-                                <h3 class="min-w-0 flex-1 break-words text-lg font-bold text-white sm:text-xl">
+                                <h3 class="min-w-0 flex-1 break-words text-sm font-bold text-white sm:text-xl">
                                     <?php echo htmlspecialchars($serviceName, ENT_QUOTES, 'UTF-8'); ?>
                                 </h3>
                                 <?php if ($servicePrice !== null && $servicePrice !== ''): ?>
@@ -146,8 +146,8 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                 <div class="mb-6 flex-1"></div>
                             <?php endif; ?>
                             <div class="mt-auto flex gap-2">
-                                <a href="<?php echo isset($_SESSION['user_id']) ? 'user/book_now.php?service=' . urlencode($serviceName) : 'login.php'; ?>" class="branding-button flex flex-1 items-center justify-between rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-gray-200 transition-colors hover:border-amber-500/40 hover:text-amber-500">
-                                    <span>Book Now</span>
+                                <a href="<?php echo isset($_SESSION['user_id']) ? 'user/book_now.php?service=' . urlencode($serviceName) : 'login.php'; ?>" class="branding-button flex min-w-0 flex-1 items-center justify-between whitespace-nowrap rounded-xl border border-white/10 bg-slate-900/60 px-2 py-3 text-xs font-semibold text-gray-200 transition-colors hover:border-amber-500/40 hover:text-amber-500 sm:px-4 sm:text-sm">
+                                    <span class="whitespace-nowrap">Book Now</span>
                                     <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
                                 </a>
                                 <?php if (!empty($publicPhones)): ?>
@@ -155,9 +155,9 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                         <summary class="branding-button flex h-[46px] w-[46px] cursor-pointer list-none items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 transition-colors hover:border-amber-500/60 hover:bg-amber-500/20" aria-label="Show phone numbers">
                                             <i class="fas fa-phone" aria-hidden="true"></i>
                                         </summary>
-                                        <div class="absolute bottom-[52px] right-0 z-20 w-52 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
+                                        <div class="fixed bottom-24 left-1/2 z-[140] w-[min(16rem,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl sm:absolute sm:bottom-[52px] sm:left-auto sm:right-0 sm:w-52 sm:translate-x-0">
                                             <?php foreach ($publicPhones as $publicPhone): ?>
-                                                <a href="tel:<?php echo htmlspecialchars(preg_replace('/[^0-9+]/', '', $publicPhone['value']), ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-200 hover:bg-slate-800 hover:text-amber-500">
+                                                <a href="tel:<?php echo htmlspecialchars(preg_replace('/[^0-9+]/', '', $publicPhone['value']), ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-center text-sm text-gray-200 hover:bg-slate-800 hover:text-amber-500">
                                                     <i class="fas fa-phone text-xs text-amber-500" aria-hidden="true"></i>
                                                     <span><?php echo htmlspecialchars($publicPhone['value'], ENT_QUOTES, 'UTF-8'); ?></span>
                                                 </a>

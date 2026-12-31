@@ -100,12 +100,6 @@ $siteName = $siteBranding['site_name'];
     <div class="blob" style="bottom: -100px; right: -100px; animation-delay: -5s;"></div>
 
     <div class="w-full max-w-lg py-4">
-        <div class="mb-3">
-            <a href="index.php" class="inline-flex items-center gap-2 text-slate-400 hover:text-amber-500 transition-colors group">
-                <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
-                <span class="font-medium">Back to Home</span>
-            </a>
-        </div>
         <div class="text-center mb-5">
             <div class="inline-flex items-center justify-center h-16 w-16 bg-amber-500/10 rounded-full mb-2 border border-amber-500/20 overflow-hidden">
                 <?php if (!empty($siteBranding['logo_mime']) || !empty($siteBranding['logo_path'])): ?>
@@ -187,6 +181,13 @@ $siteName = $siteBranding['site_name'];
                     <a href="login.php" class="text-amber-500 hover:text-amber-400 font-bold ml-1">Sign In</a>
                 </p>
             </div>
+        </div>
+
+        <div class="mt-5 text-center">
+            <a href="index.php" class="inline-flex items-center gap-2 text-slate-400 hover:text-amber-500 transition-colors group">
+                <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform" aria-hidden="true"></i>
+                <span class="font-medium">Back to Home</span>
+            </a>
         </div>
     </div>
 

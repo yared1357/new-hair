@@ -88,10 +88,10 @@
 
             <!-- Sign Up -->
             <a href="signup.php" class="flex flex-col items-center gap-1 group">
-                <div class="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-amber-500/10 transition-colors">
-                    <i class="fas fa-user-plus text-gray-400 group-hover:text-amber-500 text-lg transition-colors"></i>
+                <div class="mobile-signup-icon w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center border border-white/20 transition-colors" style="background-color: <?php echo htmlspecialchars($siteBranding['header_bg_color'], ENT_QUOTES, 'UTF-8'); ?>;">
+                    <i class="fas fa-user-plus text-lg transition-colors" style="color: <?php echo htmlspecialchars($siteBranding['header_text_color'], ENT_QUOTES, 'UTF-8'); ?>;" aria-hidden="true"></i>
                 </div>
-                <span class="text-[10px] font-bold text-gray-500 group-hover:text-amber-500 uppercase tracking-widest">Sign Up</span>
+                <span class="mobile-signup-label whitespace-nowrap text-[9px] font-bold uppercase" style="color: <?php echo htmlspecialchars($siteBranding['header_text_color'], ENT_QUOTES, 'UTF-8'); ?>;">Sign Up</span>
             </a>
 
             <!-- Login / Portal -->

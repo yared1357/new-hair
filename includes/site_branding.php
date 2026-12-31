@@ -2,13 +2,14 @@
 function getDefaultSiteBrandingColors(): array
 {
     return [
-        'button_color' => '#f59e0b',
-        'body_bg_color' => '#111827',
+        'primary_color' => '#116dd0',
+        'button_color' => '#ffffff',
+        'body_bg_color' => '#037272',
         'body_text_color' => '#ffffff',
-        'header_bg_color' => '#0f172a',
+        'header_bg_color' => '#020f2c',
         'header_text_color' => '#ffffff',
-        'footer_bg_color' => '#0f172a',
-        'footer_text_color' => '#94a3b8',
+        'footer_bg_color' => '#020f2c',
+        'footer_text_color' => '#ffffff',
     ];
 }
 
