@@ -31,6 +31,18 @@ function getBrandingButtonTextColor(string $backgroundColor): string
     return $luminance > 0.179 ? '#0f172a' : '#ffffff';
 }
 
+function removeManagedSiteLogo(string $logoPath): void
+{
+    if (!preg_match('#^assets/images/gallery/branding/[a-f0-9]{32}\.(jpg|png|webp)$#', $logoPath)) {
+        return;
+    }
+
+    $absolutePath = __DIR__ . '/../' . $logoPath;
+    if (is_file($absolutePath) && !unlink($absolutePath)) {
+        error_log('Could not remove replaced site logo: ' . $absolutePath);
+    }
+}
+
 function loadSiteBranding(mysqli $conn): array
 {
     $conn->query("CREATE TABLE IF NOT EXISTS site_settings (

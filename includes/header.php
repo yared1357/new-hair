@@ -6,6 +6,7 @@ require_once __DIR__ . '/db_connect.php';
 require_once __DIR__ . '/site_branding.php';
 $siteBranding = loadSiteBranding($conn);
 $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
+$headerPhones = array_values(array_filter(getSiteContactItems($siteBranding), static fn(array $item): bool => $item['type'] === 'phone'));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -154,7 +155,7 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Favicon -->
-    <link rel="icon" type="<?php echo htmlspecialchars($siteBranding['logo_mime'] ?: 'image/x-icon', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo !empty($siteBranding['logo_mime']) ? 'site_logo.php' : 'assets/images/favicon.ico'; ?>">
+    <link rel="icon" type="<?php echo htmlspecialchars($siteBranding['logo_mime'] ?: 'image/x-icon', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo !empty($siteBranding['logo_path']) ? htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8') : (!empty($siteBranding['logo_mime']) ? 'site_logo.php' : 'assets/images/favicon.ico'); ?>">
 </head>
 <body class="site-theme bg-gray-900 text-white">
     
@@ -165,7 +166,7 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
                 <!-- Logo -->
                 <div class="flex items-center space-x-3">
                     <?php if (!empty($siteBranding['logo_path']) || !empty($siteBranding['logo_mime'])): ?>
-                        <img src="<?php echo htmlspecialchars(!empty($siteBranding['logo_mime']) ? 'site_logo.php' : $siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo $siteName; ?> logo" class="h-12 w-12 rounded-full bg-slate-800 object-contain">
+                        <img src="<?php echo htmlspecialchars(!empty($siteBranding['logo_path']) ? $siteBranding['logo_path'] : 'site_logo.php', ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo $siteName; ?> logo" class="h-12 w-12 rounded-full bg-slate-800 object-contain">
                     <?php else: ?>
                         <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>">
                             <i class="fas fa-cut text-slate-900 text-xl"></i>
@@ -188,6 +189,21 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
                 
                 <!-- CTA Button -->
                 <div class="hidden md:flex items-center space-x-4">
+                    <?php if (!empty($headerPhones)): ?>
+                        <details class="phone-menu relative">
+                            <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/10" aria-label="Show phone numbers">
+                                <i class="fas fa-phone text-sm" aria-hidden="true"></i>
+                            </summary>
+                            <div class="absolute right-0 top-12 z-[60] w-52 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
+                                <?php foreach ($headerPhones as $headerPhone): ?>
+                                    <a href="tel:<?php echo htmlspecialchars(preg_replace('/[^0-9+]/', '', $headerPhone['value']), ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-200 hover:bg-slate-800 hover:text-amber-500">
+                                        <i class="fas fa-phone text-xs text-amber-500" aria-hidden="true"></i>
+                                        <span><?php echo htmlspecialchars($headerPhone['value'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </details>
+                    <?php endif; ?>
                     <?php if (isset($_SESSION['user_id'])) { ?>
                         <a href="user/dashboard.php" class="btn-secondary inline-block px-6 py-2">
                            <i class="fas fa-user-circle mr-2"></i>Portal
@@ -200,10 +216,27 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
                     <?php } ?>
                 </div>
                 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
-                    <i class="fas fa-bars text-2xl"></i>
-                </button>
+                <!-- Mobile Header Controls -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <?php if (!empty($headerPhones)): ?>
+                        <details class="phone-menu relative">
+                            <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white focus:outline-none" aria-label="Show phone numbers">
+                                <i class="fas fa-phone text-sm" aria-hidden="true"></i>
+                            </summary>
+                            <div class="absolute right-0 top-12 z-[60] w-52 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
+                                <?php foreach ($headerPhones as $headerPhone): ?>
+                                    <a href="tel:<?php echo htmlspecialchars(preg_replace('/[^0-9+]/', '', $headerPhone['value']), ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-200 hover:bg-slate-800 hover:text-amber-500">
+                                        <i class="fas fa-phone text-xs text-amber-500" aria-hidden="true"></i>
+                                        <span><?php echo htmlspecialchars($headerPhone['value'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </details>
+                    <?php endif; ?>
+                    <button id="mobile-menu-btn" class="flex h-10 w-10 items-center justify-center text-white focus:outline-none" aria-label="Open navigation menu">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
             </div>
         </nav>
     </header>
@@ -220,7 +253,7 @@ $siteName = htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8');
                 <div class="flex items-center justify-between p-6 border-b border-slate-800">
                     <div class="flex items-center space-x-3">
                         <?php if (!empty($siteBranding['logo_path']) || !empty($siteBranding['logo_mime'])): ?>
-                            <img src="<?php echo htmlspecialchars(!empty($siteBranding['logo_mime']) ? 'site_logo.php' : $siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="" class="h-10 w-10 rounded-xl bg-slate-800 object-contain">
+                            <img src="<?php echo htmlspecialchars(!empty($siteBranding['logo_path']) ? '../' . $siteBranding['logo_path'] : '../site_logo.php', ENT_QUOTES, 'UTF-8'); ?>" alt="" class="h-10 w-10 rounded-xl bg-slate-800 object-contain">
                         <?php else: ?>
                             <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>">
                                 <i class="fas fa-cut text-slate-900"></i>

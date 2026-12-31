@@ -93,8 +93,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 <section id="services" class="py-20 bg-slate-800 border-y border-white/5">
     <div class="container mx-auto px-4">
         <div class="text-center mb-14 animate-on-scroll" data-animate>
-            <h2 class="text-2xl md:text-3xl font-bold mb-4">Our <span class="gradient-text">Services</span></h2>
-            <div class="section-divider"></div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Our Services</h2>
         </div>
 
         <?php
@@ -124,8 +123,8 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                     <?php if ($serviceName !== ''): ?>
                         <article class="service-card-theme glass-effect flex min-h-64 flex-col overflow-hidden rounded-2xl border border-slate-700/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/30">
                             <?php if ($serviceImage !== ''): ?>
-                                <div class="h-[180px] w-full bg-slate-900/60 sm:h-[220px] lg:h-[240px]">
-                                    <img src="<?php echo htmlspecialchars($serviceImage, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($serviceName, ENT_QUOTES, 'UTF-8'); ?>" class="h-full w-full object-contain">
+                                <div class="h-48 w-full overflow-hidden bg-white md:h-64">
+                                    <img src="<?php echo htmlspecialchars($serviceImage, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($serviceName, ENT_QUOTES, 'UTF-8'); ?>" class="h-full w-full object-cover">
                                 </div>
                             <?php endif; ?>
                             <div class="flex flex-1 flex-col p-4 sm:p-6">
@@ -185,8 +184,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
     <div class="container mx-auto px-4">
         <!-- Section Header -->
         <div class="text-center mb-16 animate-on-scroll">
-            <h2 class="text-2xl md:text-3xl font-bold mb-4">Latest <span class="gradient-text">Blogs</span></h2>
-            <div class="section-divider"></div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Latest Blogs</h2>
         </div>
         
         <!-- Blog Grid -->
@@ -237,8 +235,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
     <div class="container mx-auto px-4">
         <!-- Section Header -->
         <div class="text-center mb-16 animate-on-scroll">
-            <h2 class="text-2xl md:text-3xl font-bold mb-4">Our <span class="gradient-text">Gallery</span></h2>
-            <div class="section-divider"></div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Our Gallery</h2>
         </div>
         
         <!-- Gallery Grid -->
@@ -256,8 +253,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
     <div class="mx-auto w-[98vw] px-1 text-center sm:px-2">
         <!-- Section Header -->
         <div class="text-center mb-16 animate-on-scroll" data-animate>
-            <h2 class="text-2xl md:text-3xl font-bold mb-4">Meet Our <span class="gradient-text">Stylists</span></h2>
-            <div class="section-divider"></div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Meet Our Stylists</h2>
              </div>
         
         <!-- Stylists Grid: 2 columns on mobile -->
@@ -629,7 +625,6 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                                 <!-- Name below the image -->
                                 <div class="stylist-card-details p-4 md:p-6 text-center border-t border-white/5 bg-slate-800">
                                     <h3 class="text-base md:text-xl font-black text-white group-hover:text-amber-500 transition-colors uppercase tracking-tight break-words">${s.name}</h3>
-                                    <div class="w-6 h-0.5 md:w-8 md:h-1 bg-amber-500 mx-auto mt-2 md:mt-3 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
                                 </div>
                                 
                                 <!-- Hover Highlight -->

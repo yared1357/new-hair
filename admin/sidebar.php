@@ -42,7 +42,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         <div class="p-6 flex items-center justify-between h-20 border-b border-slate-700">
             <div class="flex items-center space-x-3 logo-area overflow-hidden">
                 <?php if (!empty($siteBranding['logo_mime']) || !empty($siteBranding['logo_path'])): ?>
-                    <img src="<?php echo !empty($siteBranding['logo_mime']) ? '../site_logo.php' : '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>"
+                    <img src="<?php echo !empty($siteBranding['logo_path']) ? '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8') : '../site_logo.php'; ?>"
                          alt="<?php echo htmlspecialchars($siteBranding['site_name'], ENT_QUOTES, 'UTF-8'); ?> logo"
                          class="h-10 w-10 flex-shrink-0 rounded-full bg-slate-800 object-contain">
                 <?php else: ?>

@@ -19,7 +19,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - <?php echo $siteName; ?></title>
-    <link rel="icon" type="<?php echo htmlspecialchars($siteBranding['logo_mime'] ?: 'image/x-icon', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo !empty($siteBranding['logo_mime']) ? '../site_logo.php' : '../assets/images/favicon.ico'; ?>">
+    <link rel="icon" type="<?php echo htmlspecialchars($siteBranding['logo_mime'] ?: 'image/x-icon', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo !empty($siteBranding['logo_path']) ? '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8') : (!empty($siteBranding['logo_mime']) ? '../site_logo.php' : '../assets/images/favicon.ico'); ?>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/custom.css">
@@ -122,7 +122,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
             </button>
             <div class="flex items-center gap-4">
                 <?php if (!empty($siteBranding['logo_path']) || !empty($siteBranding['logo_mime'])): ?>
-                    <img src="<?php echo !empty($siteBranding['logo_mime']) ? '../site_logo.php' : '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="" class="h-12 w-12 rounded-2xl bg-slate-800 object-contain">
+                    <img src="<?php echo !empty($siteBranding['logo_path']) ? '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8') : '../site_logo.php'; ?>" alt="" class="h-12 w-12 rounded-2xl bg-slate-800 object-contain">
                 <?php else: ?>
                     <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg" style="background-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>">
                         <i class="fas fa-cut text-slate-900 text-xl"></i>

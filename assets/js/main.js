@@ -40,6 +40,22 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', closeMobileMenu);
     });
 
+    // Header phone menus
+    const phoneMenus = document.querySelectorAll('.phone-menu');
+    phoneMenus.forEach(menu => {
+        menu.addEventListener('toggle', () => {
+            if (!menu.open) return;
+            phoneMenus.forEach(otherMenu => {
+                if (otherMenu !== menu) otherMenu.removeAttribute('open');
+            });
+        });
+    });
+    document.addEventListener('click', event => {
+        if (!event.target.closest('.phone-menu')) {
+            phoneMenus.forEach(menu => menu.removeAttribute('open'));
+        }
+    });
+
     // Smooth Scrolling for Navigation Links
     const navLinks = document.querySelectorAll('a[href^="#"]');
     navLinks.forEach(link => {

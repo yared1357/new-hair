@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $footerBgColor = is_string($footerBgColorInput) ? $footerBgColorInput : '';
         $footerTextColor = is_string($footerTextColorInput) ? $footerTextColorInput : '';
         $removeLogo = isset($_POST['remove_logo']);
-        $logoData = null;
+        $logoUploadPath = null;
         $logoMime = '';
 
         if ($siteName === '' || mb_strlen($siteName) > 120) {
@@ -82,25 +82,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Choose valid colors for all seven color settings.';
         }
 
-        if (!$error && isset($_FILES['logo']) && $_FILES['logo']['error'] !== UPLOAD_ERR_NO_FILE) {
+        if (!$error && !$removeLogo && isset($_FILES['logo']) && $_FILES['logo']['error'] !== UPLOAD_ERR_NO_FILE) {
             $logo = $_FILES['logo'];
             $allowedTypes = [
                 'image/jpeg' => 'jpg',
                 'image/png' => 'png',
                 'image/webp' => 'webp',
             ];
-            $mimeType = $logo['error'] === UPLOAD_ERR_OK
-                ? (new finfo(FILEINFO_MIME_TYPE))->file($logo['tmp_name'])
-                : false;
-
-            if ($logo['error'] !== UPLOAD_ERR_OK || $logo['size'] > 2 * 1024 * 1024 || !isset($allowedTypes[$mimeType])) {
-                $error = 'Upload a PNG, JPG, or WebP logo smaller than 2 MB.';
+            if ($logo['error'] !== UPLOAD_ERR_OK || $logo['size'] > 20 * 1024 * 1024) {
+                $error = 'Upload a PNG, JPG, or WebP logo no larger than 20 MB.';
             } else {
-                $logoData = file_get_contents($logo['tmp_name']);
-                if ($logoData === false) {
-                    $error = 'The uploaded logo could not be read.';
+                $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($logo['tmp_name']);
+                if (!isset($allowedTypes[$mimeType])) {
+                    $error = 'Upload a PNG, JPG, or WebP logo no larger than 20 MB.';
                 } else {
-                    $logoMime = $mimeType;
+                    $logoDirectory = __DIR__ . '/../assets/images/gallery/branding';
+                    if (!is_dir($logoDirectory) && !mkdir($logoDirectory, 0755, true) && !is_dir($logoDirectory)) {
+                        $error = 'The logo upload directory could not be created.';
+                    } else {
+                        $logoFilename = bin2hex(random_bytes(16)) . '.' . $allowedTypes[$mimeType];
+                        $logoUploadPath = 'assets/images/gallery/branding/' . $logoFilename;
+                        if (!move_uploaded_file($logo['tmp_name'], $logoDirectory . '/' . $logoFilename)) {
+                            error_log('Could not move uploaded site logo into the branding image directory.');
+                            $logoUploadPath = null;
+                            $error = 'The uploaded logo could not be saved. Please try again.';
+                        } else {
+                            $logoMime = $mimeType;
+                        }
+                    }
                 }
             }
         }
@@ -122,19 +131,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->close();
 
             if ($removeLogo) {
-                $conn->query("UPDATE site_settings SET logo_path = NULL, logo_data = NULL, logo_mime = NULL WHERE id = 1");
-            } elseif ($logoData !== null) {
-                $stmt = $conn->prepare("UPDATE site_settings SET logo_path = NULL, logo_data = ?, logo_mime = ? WHERE id = 1");
-                $logoPlaceholder = null;
-                $stmt->bind_param('bs', $logoPlaceholder, $logoMime);
-                sendLongDataInChunks($stmt, 0, $logoData);
-                $stmt->execute();
-                $stmt->close();
+                $oldLogoPath = (string) ($settings['logo_path'] ?? '');
+                if ($conn->query("UPDATE site_settings SET logo_path = NULL, logo_data = NULL, logo_mime = NULL WHERE id = 1")) {
+                    removeManagedSiteLogo($oldLogoPath);
+                } else {
+                    $error = 'Could not remove the site logo. Please try again.';
+                }
+            } elseif ($logoUploadPath !== null) {
+                $stmt = null;
+                try {
+                    $stmt = $conn->prepare("UPDATE site_settings SET logo_path = ?, logo_data = NULL, logo_mime = ? WHERE id = 1");
+                    $stmt->bind_param('ss', $logoUploadPath, $logoMime);
+                    $stmt->execute();
+                } catch (mysqli_sql_exception $exception) {
+                    error_log('Could not save the site logo: ' . $exception->getMessage());
+                    $error = 'Could not save the logo. Please try again.';
+                    $newLogoAbsolutePath = __DIR__ . '/../' . $logoUploadPath;
+                    if (is_file($newLogoAbsolutePath) && !unlink($newLogoAbsolutePath)) {
+                        error_log('Could not remove an unsaved site logo: ' . $newLogoAbsolutePath);
+                    }
+                } finally {
+                    if ($stmt instanceof mysqli_stmt) {
+                        $stmt->close();
+                    }
+                }
+                if (!$error) {
+                    removeManagedSiteLogo((string) ($settings['logo_path'] ?? ''));
+                }
             }
 
-            $_SESSION['branding_notice'] = 'Site branding saved.';
-            header('Location: branding.php');
-            exit;
+            if (!$error) {
+                $_SESSION['branding_notice'] = 'Site branding saved.';
+                header('Location: branding.php');
+                exit;
+            }
         }
     }
 }
@@ -193,7 +223,7 @@ $displaySiteName = is_string($postedSiteName) ? $postedSiteName : $settings['sit
 
                         <div class="mt-6 flex flex-wrap items-center gap-5">
                             <?php if (!empty($settings['logo_path']) || !empty($settings['logo_mime'])): ?>
-                                <img src="<?php echo !empty($settings['logo_mime']) ? '../site_logo.php' : '../' . htmlspecialchars($settings['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="Current site logo" class="h-16 w-16 rounded-lg border border-slate-700 bg-slate-800 object-contain p-1">
+                                <img src="<?php echo !empty($settings['logo_path']) ? '../' . htmlspecialchars($settings['logo_path'], ENT_QUOTES, 'UTF-8') : '../site_logo.php'; ?>" alt="Current site logo" class="h-16 w-16 rounded-lg border border-slate-700 bg-slate-800 object-contain p-1">
                             <?php else: ?>
                                 <div class="flex h-16 w-16 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-2xl text-amber-500"><i class="fas fa-cut" aria-hidden="true"></i></div>
                             <?php endif; ?>
@@ -201,7 +231,7 @@ $displaySiteName = is_string($postedSiteName) ? $postedSiteName : $settings['sit
                                 <label for="logo" class="block text-sm font-medium text-slate-200">Logo image</label>
                                 <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp"
                                        class="mt-2 block max-w-full text-sm text-slate-400 file:mr-3 file:rounded-md file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-600">
-                                <p class="mt-1 text-xs text-slate-500">PNG, JPG, or WebP. Maximum 2 MB.</p>
+                                <p class="mt-1 text-xs text-slate-500">PNG, JPG, or WebP. Maximum 20 MB.</p>
                                 <?php if (!empty($settings['logo_path']) || !empty($settings['logo_mime'])): ?>
                                     <label class="mt-3 flex items-center gap-2 text-sm text-slate-400"><input type="checkbox" name="remove_logo" value="1" class="accent-amber-500"> Use the default icon instead</label>
                                 <?php endif; ?>

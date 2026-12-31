@@ -62,7 +62,7 @@ $siteName = $siteBranding['site_name'];
             <div class="text-center mb-8">
                 <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden" style="background-color: <?php echo htmlspecialchars($siteBranding['primary_color'], ENT_QUOTES, 'UTF-8'); ?>">
                     <?php if (!empty($siteBranding['logo_mime']) || !empty($siteBranding['logo_path'])): ?>
-                        <img src="<?php echo !empty($siteBranding['logo_mime']) ? '../site_logo.php' : '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?> logo" class="h-full w-full object-contain p-2">
+                        <img src="<?php echo !empty($siteBranding['logo_path']) ? '../' . htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8') : '../site_logo.php'; ?>" alt="<?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?> logo" class="h-full w-full object-contain p-2">
                     <?php else: ?>
                         <i class="fas fa-cut text-slate-900 text-3xl"></i>
                     <?php endif; ?>

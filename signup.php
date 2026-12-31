@@ -109,7 +109,7 @@ $siteName = $siteBranding['site_name'];
         <div class="text-center mb-5">
             <div class="inline-flex items-center justify-center h-16 w-16 bg-amber-500/10 rounded-full mb-2 border border-amber-500/20 overflow-hidden">
                 <?php if (!empty($siteBranding['logo_mime']) || !empty($siteBranding['logo_path'])): ?>
-                    <img src="<?php echo !empty($siteBranding['logo_mime']) ? 'site_logo.php' : htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?> logo" class="h-full w-full object-contain p-2">
+                    <img src="<?php echo !empty($siteBranding['logo_path']) ? htmlspecialchars($siteBranding['logo_path'], ENT_QUOTES, 'UTF-8') : 'site_logo.php'; ?>" alt="<?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?> logo" class="h-full w-full object-contain p-2">
                 <?php else: ?>
                     <i class="fas fa-user-plus text-4xl text-amber-500"></i>
                 <?php endif; ?>
