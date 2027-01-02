@@ -12,7 +12,7 @@ $headerPhones = array_values(array_filter(getSiteContactItems($siteBranding), st
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="<?php echo $siteName; ?> - Premium men's hair salon offering international standard haircuts, styling, and grooming services.">
     <meta name="keywords" content="men's hair salon, barber, haircut, styling, grooming, Eyoba">
     <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') . ' - ' : ''; ?><?php echo $siteName; ?></title>

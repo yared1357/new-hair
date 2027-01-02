@@ -7,7 +7,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 ?>
 
 <!-- Hero Section -->
-<section id="home" class="relative mt-20 h-[45vh] sm:h-[78vh] md:h-[85vh] lg:h-[90vh] flex items-center justify-center overflow-hidden">
+<section id="home" class="relative mt-16 h-[45vh] sm:h-[78vh] md:h-[85vh] lg:h-[90vh] flex items-center justify-center overflow-hidden">
     <div id="hero-slide-images" class="absolute inset-0 z-0" aria-hidden="true">
         <?php if ($heroSlides): ?>
             <?php foreach ($heroSlides as $index => $slide): ?>
@@ -90,9 +90,9 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 <?php endif; ?>
 
 <!-- Public Services Section -->
-<section id="services" class="py-20 bg-slate-800 border-y border-white/5">
+<section id="services" class="py-12 sm:py-14 bg-slate-800 border-y border-white/5">
     <div class="mx-auto w-[98vw] px-1 sm:px-2">
-        <div class="text-center mb-14 animate-on-scroll" data-animate>
+        <div class="text-center mb-8 animate-on-scroll" data-animate>
             <h2 class="text-2xl md:text-3xl font-bold mb-4">Our Services</h2>
         </div>
 
@@ -180,10 +180,10 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 </section>
 
 <!-- Blog & Transformations Section -->
-<section id="blog" class="py-20 bg-slate-900">
+<section id="blog" class="py-12 sm:py-14 bg-slate-900">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-2xl md:text-3xl font-bold mb-4">Latest Blogs</h2>
         </div>
         
@@ -193,7 +193,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
             <div class="col-span-full text-center text-gray-500 py-10">Loading latest updates...</div>
         </div>
 
-        <div class="mt-16 text-center">
+        <div class="mt-8 text-center">
             <a href="services.php" class="btn-secondary inline-flex items-center gap-2">
                 <span>Explore All Our Crafts</span>
                 <i class="fas fa-arrow-right text-sm"></i>
@@ -231,10 +231,10 @@ $firstHeroSlide = $heroSlides[0] ?? null;
 </div>
 
 <!-- Gallery Section -->
-<section id="gallery" class="py-20 bg-slate-800">
+<section id="gallery" class="py-12 sm:py-14 bg-slate-800">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-2xl md:text-3xl font-bold mb-4">Our Gallery</h2>
         </div>
         
@@ -243,16 +243,16 @@ $firstHeroSlide = $heroSlides[0] ?? null;
             <!-- Populated by JS -->
             <div class="col-span-full text-center text-gray-500">Loading gallery...</div>
         </div>
-        <div id="gallery-cta" class="mt-10 hidden text-center"></div>
+        <div id="gallery-cta" class="mt-6 hidden text-center"></div>
     </div>
 </section>
 
 
 <!-- Stylists Section -->
-<section id="stylists" class="py-20 bg-slate-900 border-y border-white/5">
+<section id="stylists" class="py-12 sm:py-14 bg-slate-900 border-y border-white/5">
     <div class="mx-auto w-[98vw] px-1 text-center sm:px-2">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll" data-animate>
+        <div class="text-center mb-8 animate-on-scroll" data-animate>
             <h2 class="text-2xl md:text-3xl font-bold mb-4">Meet Our Stylists</h2>
              </div>
         
@@ -423,7 +423,7 @@ $firstHeroSlide = $heroSlides[0] ?? null;
                 .then(r => r.json())
                 .then(data => {
                     if(data.length === 0) {
-                        blogGrid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-20">Fresh transformations coming soon!</div>';
+                        blogGrid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">Fresh transformations coming soon!</div>';
                         if(blogCtaContainer) blogCtaContainer.style.display = 'none';
                         return;
                     }

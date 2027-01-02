@@ -386,12 +386,11 @@ h1, h2, h3, h4, h5, h6 {
         padding: 1.5rem;
     }
 
-    /* Mobile App-Like Padding */
-    body {
-        padding-bottom: 80px; /* Space for fixed bottom nav */
-    }
-
     .safe-area-bottom {
         padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    .branding-mobile-footer.safe-area-bottom {
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)) !important;
     }
 }

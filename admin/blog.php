@@ -141,7 +141,7 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
         function renderPosts() {
             const grid = document.getElementById('blogGrid');
             if (blogPosts.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-20 text-gray-500">No blog posts yet</div>';
+                grid.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500">No blog posts yet</div>';
                 return;
             }
             grid.innerHTML = blogPosts.map(p => `

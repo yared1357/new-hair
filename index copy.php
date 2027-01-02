@@ -86,10 +86,10 @@ include 'includes/header.php';
 </section>
 
 <!-- Services Section -->
-<section id="services" class="py-20 bg-slate-900">
+<section id="services" class="py-12 sm:py-14 bg-slate-900">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="gradient-text">Services</span></h2>
             <div class="section-divider"></div>
             <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
@@ -199,10 +199,10 @@ include 'includes/header.php';
 </section>
 
 <!-- Gallery Section -->
-<section id="gallery" class="py-20 bg-slate-800">
+<section id="gallery" class="py-12 sm:py-14 bg-slate-800">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="gradient-text">Gallery</span></h2>
             <div class="section-divider"></div>
             <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
@@ -247,10 +247,10 @@ include 'includes/header.php';
 </section>
 
 <!-- Pricing Section -->
-<section id="pricing" class="py-20 bg-slate-900">
+<section id="pricing" class="py-12 sm:py-14 bg-slate-900">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="gradient-text">Pricing</span></h2>
             <div class="section-divider"></div>
             <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
@@ -359,10 +359,10 @@ include 'includes/header.php';
 </section>
 
 <!-- Testimonials Section -->
-<section id="testimonials" class="py-20 bg-slate-800">
+<section id="testimonials" class="py-12 sm:py-14 bg-slate-800">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-4xl md:text-5xl font-bold mb-4">Client <span class="gradient-text">Testimonials</span></h2>
             <div class="section-divider"></div>
             <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
@@ -448,10 +448,10 @@ include 'includes/header.php';
 </section>
 
 <!-- Contact Section -->
-<section id="contact" class="py-20 bg-slate-900">
+<section id="contact" class="py-12 sm:py-14 bg-slate-900">
     <div class="container mx-auto px-4">
         <!-- Section Header -->
-        <div class="text-center mb-16 animate-on-scroll">
+        <div class="text-center mb-8 animate-on-scroll">
             <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
             <div class="section-divider"></div>
             <p class="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">

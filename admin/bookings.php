@@ -148,7 +148,7 @@ if ($result) {
                                     </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <tr><td colspan="5" class="py-20 text-center text-slate-500 text-sm italic">No booking requests found.</td></tr>
+                                    <tr><td colspan="5" class="py-10 text-center text-slate-500 text-sm italic">No booking requests found.</td></tr>
                                 <?php endif; ?>
                             </tbody>
                         </table>
